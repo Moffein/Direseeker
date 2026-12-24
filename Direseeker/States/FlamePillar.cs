@@ -190,6 +190,9 @@ namespace DireseekerMod.States
 
 		protected void PlaceSingleDelayBlast(Vector3 position, float delay)
 		{
+			//Only the server has a predictor, and DelayBlast only runs on the server.
+			if (!NetworkServer.active) return;
+
 			EffectManager.SpawnEffect(predictionEffect, new EffectData
 			{
 				origin = position,

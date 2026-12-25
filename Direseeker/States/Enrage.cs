@@ -103,7 +103,7 @@ namespace DireseekerMod.States
                 bbbbbbbbb.damageType = DamageType.Stun1s;
 
                 bbbbbbbbb.position = this.transform.position;
-                bbbbbbbbb.Fire();
+                if (base.isAuthority) bbbbbbbbb.Fire();
 
                 stoppedSound = true;
 				Transform modelTransform = base.GetModelTransform();

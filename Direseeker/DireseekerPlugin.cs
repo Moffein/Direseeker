@@ -9,7 +9,6 @@ using System.Security.Permissions;
 
 namespace Direseeker
 {
-	[BepInDependency("com.Moffein.AccurateEnemies", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(R2API.R2API.PluginGUID)]
     [BepInDependency(R2API.ContentManagement.R2APIContentManager.PluginGUID)]
     [BepInDependency(R2API.PrefabAPI.PluginGUID)]
@@ -18,8 +17,6 @@ namespace Direseeker
 	public class DireseekerPlugin : BaseUnityPlugin
     {
         public static bool GoldChestForAllLoaded => BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.DestroyedClone.GoldChestForAll");
-        public static bool AccurateEnemiesLoaded => BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.Moffein.AccurateEnemies");
-        public static bool AccurateEnemiesCompat = true;
 
 		public static PluginInfo pluginInfo;
 

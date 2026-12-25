@@ -13,7 +13,7 @@ namespace Direseeker
     [BepInDependency(R2API.ContentManagement.R2APIContentManager.PluginGUID)]
     [BepInDependency(R2API.PrefabAPI.PluginGUID)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
-	[BepInPlugin("com.rob.Direseeker", "Direseeker", "2.1.0")]
+	[BepInPlugin("com.rob.Direseeker", "Direseeker", "2.3.1")]
 	public class DireseekerPlugin : BaseUnityPlugin
     {
         public static bool GoldChestForAllLoaded => BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.DestroyedClone.GoldChestForAll");

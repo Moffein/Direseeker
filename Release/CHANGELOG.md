@@ -1,3 +1,9 @@
+`2.3.1`
+- Merged in fixes from saulcapital
+	- Fixed Enrage damage/knockback being duplicated for every client.
+	- Fixed Flame Pillar skilldef setup being borked after the rework.
+	- Fixed ext ra Flame Pillar delayblasts being spawned at the map origin for every non-host client connected.
+
 `2.3.0`
 - Added config to make Direseeker drop a free Legendary Chest for each player, rather than items
 - Running GoldChestForAll with this config enabled makes it drop only one chest

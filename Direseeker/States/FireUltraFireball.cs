@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
 using DireseekerMod.Components;
 using DireseekerMod.Modules;
 using EntityStates;
@@ -56,11 +55,6 @@ namespace DireseekerMod.States
 					}
 					Ray aimRay = base.GetAimRay();
 					float speedOverride = FireUltraFireball.projectileSpeed;
-					if (Direseeker.DireseekerPlugin.AccurateEnemiesLoaded && Direseeker.DireseekerPlugin.AccurateEnemiesCompat)
-                    {
-						aimRay = PredictAimRay(aimRay, speedOverride);
-                    }
-
 					Vector3 aimPoint = aimRay.GetPoint(100);
 					if (Physics.Raycast(aimRay, out RaycastHit hitInfo, 100, LayerIndex.CommonMasks.bullet, QueryTriggerInteraction.UseGlobal))
 					{
@@ -100,26 +94,5 @@ namespace DireseekerMod.States
 		private float fireDuration;
 		private int projectilesFired;
 		private DireseekerController direController;
-
-		[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-		private Ray PredictAimRay(Ray aimRay, float speedOverride)
-        {
-			if (base.characterBody && !base.characterBody.isPlayerControlled && (AccurateEnemies.AccurateEnemiesPlugin.alwaysAllowBosses || !AccurateEnemies.AccurateEnemiesPlugin.eliteOnly || base.characterBody.isElite))
-			{
-				Ray newAimRay;
-				HurtBox targetHurtbox = AccurateEnemies.Util.GetMasterAITargetHurtbox(base.characterBody.master);
-				if (speedOverride > 0f)
-				{
-					speedOverride = AccurateEnemies.AccurateEnemiesPlugin.GetProjectileSimpleModifiers(speedOverride);
-					newAimRay = AccurateEnemies.Util.PredictAimray(aimRay, base.GetTeam(), AccurateEnemies.AccurateEnemiesPlugin.basePredictionAngle, speedOverride, targetHurtbox);
-				}
-				else
-				{
-					newAimRay = AccurateEnemies.Util.PredictAimrayPS(aimRay, base.GetTeam(), AccurateEnemies.AccurateEnemiesPlugin.basePredictionAngle, Projectiles.fireballPrefab, targetHurtbox);
-				}
-				return newAimRay;
-			}
-			return aimRay;
-        }
 	}
 }
